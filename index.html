@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校務系統整合入口</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --bg-main: #f1f5f9;
+      --bg-gradient: none;
+      --bg-card: #ffffff;
+      --bg-card-hover: #ffffff;
+      --bg-input: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.9);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border-color: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 24px rgba(37, 99, 235, 0.14);
+      --badge-bg: #f1f5f9;
+      --badge-text: #475569;
+      --pin-active: #f59e0b;
+      --card-blur: none;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0b1120;
+      --bg-gradient: radial-gradient(circle at top right, #1e293b 0%, #0b1120 60%);
+      --bg-card: #1e293b;
+      --bg-card-hover: #273549;
+      --bg-input: #1e293b;
+      --bg-header: rgba(15, 23, 42, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border-color: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-hover: 0 10px 28px rgba(56, 189, 248, 0.2);
+      --badge-bg: #0f172a;
+      --badge-text: #38bdf8;
+      --pin-active: #fbbf24;
+      --card-blur: none;
+    }
+
+    [data-theme="warm"] {
+      --bg-main: #f7f3ed;
+      --bg-gradient: none;
+      --bg-card: #fffdf9;
+      --bg-card-hover: #ffffff;
+      --bg-input: #fffdf9;
+      --bg-header: rgba(255, 253, 249, 0.9);
+      --text-primary: #3d352e;
+      --text-secondary: #6e6256;
+      --text-muted: #a39689;
+      --border-color: #e6dfd5;
+      --accent: #c26d4a;
+      --accent-hover: #a85838;
+      --accent-soft: #f9ebe4;
+      --shadow: 0 4px 12px rgba(61, 53, 46, 0.05);
+      --shadow-hover: 0 10px 22px rgba(194, 109, 74, 0.15);
+      --badge-bg: #f0e8dd;
+      --badge-text: #7a5c47;
+      --pin-active: #d97706;
+      --card-blur: none;
+    }
+
+    [data-theme="forest"] {
+      --bg-main: #edf5f0;
+      --bg-gradient: none;
+      --bg-card: #ffffff;
+      --bg-card-hover: #ffffff;
+      --bg-input: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.88);
+      --text-primary: #143628;
+      --text-secondary: #3f6353;
+      --text-muted: #7b998b;
+      --border-color: #d2e6db;
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: #dcfce7;
+      --shadow: 0 4px 12px rgba(20, 54, 40, 0.06);
+      --shadow-hover: 0 12px 24px rgba(21, 128, 61, 0.14);
+      --badge-bg: #e6f4ec;
+      --badge-text: #166534;
+      --pin-active: #eab308;
+      --card-blur: none;
+    }
+
+    [data-theme="glass"] {
+      --bg-main: #e0e7ff;
+      --bg-gradient: linear-gradient(135deg, #c7d2fe 0%, #fbcfe8 50%, #bae6fd 100%);
+      --bg-card: rgba(255, 255, 255, 0.65);
+      --bg-card-hover: rgba(255, 255, 255, 0.85);
+      --bg-input: rgba(255, 255, 255, 0.7);
+      --bg-header: rgba(255, 255, 255, 0.55);
+      --text-primary: #1e1b4b;
+      --text-secondary: #4338ca;
+      --text-muted: #6366f1;
+      --border-color: rgba(255, 255, 255, 0.75);
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --shadow: 0 8px 32px rgba(31, 38, 135, 0.08);
+      --shadow-hover: 0 14px 36px rgba(79, 70, 229, 0.18);
+      --badge-bg: rgba(255, 255, 255, 0.75);
+      --badge-text: #4338ca;
+      --pin-active: #f59e0b;
+      --card-blur: blur(14px);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      min-height: 100vh;
+      transition: background-color 0.3s, color 0.3s;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 24px;
+    }
+
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { font-size: 1.6rem; }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .theme-select {
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { background: var(--bg-input); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { max-width: 1160px; margin: 0 auto; padding: 28px 24px 60px; }
+
+    .toolbar { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+    .search-box { position: relative; max-width: 460px; width: 100%; }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 40px 12px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      backdrop-filter: var(--card-blur);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
+    .clear-search { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; display: none; }
+
+    .category-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .cat-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .cat-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    .section-title { font-size: 0.95rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .section-divider { margin: 32px 0 20px; border: none; border-top: 1px dashed var(--border-color); }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+    .app-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      backdrop-filter: var(--card-blur);
+      -webkit-backdrop-filter: var(--card-blur);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+
+    .app-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent); background: var(--bg-card-hover); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+    .app-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+
+    .pin-btn { background: transparent; border: none; font-size: 1.25rem; cursor: pointer; color: var(--text-muted); padding: 4px 6px; border-radius: 8px; transition: transform 0.15s, color 0.15s; line-height: 1; }
+    .pin-btn:hover { transform: scale(1.18); color: var(--pin-active); }
+    .pin-btn.pinned { color: var(--pin-active); }
+
+    .app-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; color: var(--text-primary); }
+    .app-desc { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 18px; flex-grow: 1; }
+
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 0.8rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge { padding: 3px 9px; border-radius: 6px; background: var(--badge-bg); color: var(--badge-text); font-weight: 500; }
+    .badge-account { background: var(--accent-soft); color: var(--accent); font-family: monospace; font-weight: 700; }
+    .open-hint { color: var(--accent); font-weight: 500; white-space: nowrap; }
+
+    .state-box { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+    .spinner { width: 38px; height: 38px; border: 4px solid var(--border-color); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: 16px; width: 100%; max-width: 380px; padding: 24px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 8px; }
+    .modal p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
+    .modal input[type="password"] { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-input); color: var(--text-primary); font-size: 1rem; margin-bottom: 10px; outline: none; }
+    .modal input[type="password"]:focus { border-color: var(--accent); }
+    .error-msg { color: #ef4444; font-size: 0.85rem; min-height: 20px; margin-bottom: 12px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: #1e293b; color: #ffffff; padding: 10px 20px; border-radius: 999px; font-size: 0.9rem; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); opacity: 0; transition: all 0.3s ease; z-index: 1000; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 640px) {
+      header { padding: 12px 16px; }
+      main { padding: 20px 16px 50px; }
+      .brand h1 { font-size: 1.1rem; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .card-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo">🚀</span>
+        <h1>校務系統整合入口</h1>
+      </div>
+
+      <div class="header-actions">
+        <span id="roleBadge" class="role-pill">👤 一般老師</span>
+
+        <select id="themeSelect" class="theme-select" title="切換介面風格">
+          <option value="light">☀️ 簡約商務</option>
+          <option value="dark">🌙 科技深色</option>
+          <option value="warm">☕ 莫蘭迪暖紙</option>
+          <option value="forest">🌿 森林清新</option>
+          <option value="glass">✨ 夢幻毛玻璃</option>
+        </select>
+
+        <a id="sheetBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="display:none;">
+          ⚙️ 管理清單
+        </a>
+
+        <button id="authBtn" class="btn btn-primary" onclick="openLoginModal()">
+          🔐 切換身分
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="搜尋系統名稱、說明或帳號 (如 q10、q39)..." oninput="handleSearch()">
+        <button id="clearSearchBtn" class="clear-search" onclick="clearSearch()" title="清除搜尋">✕</button>
+      </div>
+      <div id="categoryBar" class="category-bar"></div>
+    </div>
+
+    <div id="loadingBox" class="state-box">
+      <div class="spinner"></div>
+      <p>正在連線至雲端載入系統清單...</p>
+    </div>
+
+    <div id="contentArea" style="display:none;">
+      <div id="pinnedSection" style="display:none;">
+        <div class="section-title">⭐ 常用釘選</div>
+        <div id="pinnedGrid" class="card-grid"></div>
+        <hr class="section-divider">
+      </div>
+
+      <div class="section-title" id="allSectionTitle">📂 所有系統</div>
+      <div id="appGrid" class="card-grid"></div>
+
+      <div id="emptyState" class="state-box" style="display:none;">
+        <p style="font-size:1.1rem; margin-bottom:6px;">找不到符合條件的系統</p>
+        <p style="font-size:0.9rem;">請嘗試更換關鍵字或切換分類標籤</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="loginModal" class="modal-overlay" onclick="handleModalBackdrop(event)">
+    <div class="modal">
+      <h2>🔐 切換使用者身分</h2>
+      <p>請輸入「團隊成員」或「系統管理員」密碼以解鎖對應的系統。</p>
+      <input type="password" id="passwordInput" placeholder="請輸入密碼..." onkeydown="if(event.key==='Enter') submitLogin()">
+      <div id="loginError" class="error-msg"></div>
+      <div class="modal-actions">
+        <button id="logoutBtn" class="btn btn-outline" style="margin-right:auto; display:none;" onclick="logoutToTeacher()">登出</button>
+        <button class="btn btn-outline" onclick="closeLoginModal()">取消</button>
+        <button id="submitLoginBtn" class="btn btn-primary" onclick="submitLogin()">確認登入</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzkBPUtXR_E6c37nWTh2AbSCKZLb-SOTWoIZ8NugSZmLh1PFql7Je5loiOrI_kGZ0A/exec';
+
+    let allApps = [];
+    let currentRole = 'teacher';
+    let selectedCategory = '全部';
+    let searchQuery = '';
+    let pinnedIds = JSON.parse(localStorage.getItem('portal_pinned_apps') || '[]');
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      const savedPwd = sessionStorage.getItem('portal_pwd') || '';
+      fetchPortalData(savedPwd, false);
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem('portal_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const select = document.getElementById('themeSelect');
+      select.value = savedTheme;
+      select.addEventListener('change', (e) => {
+        const theme = e.target.value;
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('portal_theme', theme);
+      });
+    }
+
+    async function fetchPortalData(password, isFromModal) {
+      if (!isFromModal) {
+        document.getElementById('loadingBox').style.display = 'block';
+        document.getElementById('contentArea').style.display = 'none';
+      } else {
+        const btn = document.getElementById('submitLoginBtn');
+        btn.disabled = true;
+        btn.textContent = '驗證中...';
+      }
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ password: password })
+        });
+
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const res = await response.json();
+
+        if (isFromModal) {
+          const btn = document.getElementById('submitLoginBtn');
+          btn.disabled = false;
+          btn.textContent = '確認登入';
+        }
+
+        if (!res.success) {
+          if (isFromModal) {
+            document.getElementById('loginError').textContent = res.message;
+          } else {
+            sessionStorage.removeItem('portal_pwd');
+            fetchPortalData('', false);
+          }
+          return;
+        }
+
+        currentRole = res.role;
+        allApps = res.apps || [];
+
+        if (password) {
+          sessionStorage.setItem('portal_pwd', password);
+        } else {
+          sessionStorage.removeItem('portal_pwd');
+        }
+
+        updateHeaderUI(res.role, res.roleName, res.sheetUrl);
+        selectedCategory = '全部';
+        renderCategories();
+        renderApps();
+
+        document.getElementById('loadingBox').style.display = 'none';
+        document.getElementById('contentArea').style.display = 'block';
+
+        if (isFromModal) {
+          closeLoginModal();
+          showToast('已切換身分：' + res.roleName);
+        }
+      } catch (err) {
+        if (isFromModal) {
+          const btn = document.getElementById('submitLoginBtn');
+          btn.disabled = false;
+          btn.textContent = '確認登入';
+          document.getElementById('loginError').textContent = '連線失敗，請稍後再試。';
+        } else {
+          document.getElementById('loadingBox').innerHTML =
+            '<p style="color:#ef4444;">載入失敗：無法連線至後端 API</p><p style="font-size:0.85rem; margin-top:6px;">請確認 GAS 部署權限是否設為「所有人」，且網址正確。</p>';
+        }
+      }
+    }
+
+    function updateHeaderUI(role, roleName, sheetUrl) {
+      const icon = role === 'admin' ? '👑' : (role === 'team' ? '🛠️' : '👤');
+      document.getElementById('roleBadge').textContent = icon + ' ' + roleName;
+
+      const sheetBtn = document.getElementById('sheetBtn');
+      if (role === 'admin' && sheetUrl) {
+        sheetBtn.href = sheetUrl;
+        sheetBtn.style.display = 'inline-flex';
+      } else {
+        sheetBtn.style.display = 'none';
+      }
+      document.getElementById('logoutBtn').style.display = (role !== 'teacher') ? 'inline-flex' : 'none';
+    }
+
+    function renderCategories() {
+      const categories = ['全部', ...new Set(allApps.map(app => app.category))];
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = categories.map(cat => `
+        <button class="cat-pill ${cat === selectedCategory ? 'active' : ''}" onclick="selectCategory('${escapeHtml(cat)}')">
+          ${escapeHtml(cat)}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderApps();
+    }
+
+    function handleSearch() {
+      const input = document.getElementById('searchInput');
+      searchQuery = input.value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').style.display = searchQuery ? 'block' : 'none';
+      renderApps();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch();
+    }
+
+    function togglePin(event, appId) {
+      event.preventDefault();
+      event.stopPropagation();
+      const idx = pinnedIds.indexOf(appId);
+      if (idx > -1) {
+        pinnedIds.splice(idx, 1);
+        showToast('已取消釘選');
+      } else {
+        pinnedIds.push(appId);
+        showToast('已加入常用釘選 ⭐');
+      }
+      localStorage.setItem('portal_pinned_apps', JSON.stringify(pinnedIds));
+      renderApps();
+    }
+
+    function renderApps() {
+      const filtered = allApps.filter(app => {
+        const matchCat = (selectedCategory === '全部' || app.category === selectedCategory);
+        const matchQuery = !searchQuery ||
+          app.name.toLowerCase().includes(searchQuery) ||
+          app.desc.toLowerCase().includes(searchQuery) ||
+          app.category.toLowerCase().includes(searchQuery) ||
+          app.account.toLowerCase().includes(searchQuery);
+        return matchCat && matchQuery;
+      });
+
+      const pinnedApps = filtered.filter(app => pinnedIds.includes(app.id));
+      const normalApps = filtered.filter(app => !pinnedIds.includes(app.id));
+
+      const pinnedSection = document.getElementById('pinnedSection');
+      const pinnedGrid = document.getElementById('pinnedGrid');
+      const appGrid = document.getElementById('appGrid');
+      const allTitle = document.getElementById('allSectionTitle');
+      const emptyState = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        pinnedSection.style.display = 'none';
+        allTitle.style.display = 'none';
+        appGrid.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+
+      if (pinnedApps.length > 0) {
+        pinnedSection.style.display = 'block';
+        pinnedGrid.innerHTML = pinnedApps.map(app => createCardHTML(app, true)).join('');
+        allTitle.textContent = normalApps.length > 0 ? '📂 其他系統' : '';
+        allTitle.style.display = normalApps.length > 0 ? 'flex' : 'none';
+      } else {
+        pinnedSection.style.display = 'none';
+        allTitle.textContent = '📂 所有系統';
+        allTitle.style.display = 'flex';
+      }
+
+      appGrid.innerHTML = normalApps.map(app => createCardHTML(app, false)).join('');
+    }
+
+    function createCardHTML(app, isPinned) {
+      const accountBadge = app.account
+        ? `<span class="badge badge-account">${escapeHtml(app.account)}</span>`
+        : '';
+
+      return `
+        <a class="app-card" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer">
+          <div class="card-top">
+            <div class="app-icon">${escapeHtml(app.icon)}</div>
+            <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="togglePin(event, '${escapeHtml(app.id)}')" title="${isPinned ? '取消釘選' : '釘選至常用'}">
+              ${isPinned ? '★' : '☆'}
+            </button>
+          </div>
+          <div class="app-title">${escapeHtml(app.name)}</div>
+          <div class="app-desc">${escapeHtml(app.desc || '點擊開啟系統')}</div>
+          <div class="card-footer">
+            <div class="badges">
+              <span class="badge">${escapeHtml(app.category)}</span>
+              ${accountBadge}
+            </div>
+            <span class="open-hint">開啟 ↗</span>
+          </div>
+        </a>
+      `;
+    }
+
+    function openLoginModal() {
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('loginError').textContent = '';
+      document.getElementById('loginModal').classList.add('show');
+      setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.remove('show');
+    }
+
+    function handleModalBackdrop(e) {
+      if (e.target.id === 'loginModal') closeLoginModal();
+    }
+
+    function submitLogin() {
+      const pwd = document.getElementById('passwordInput').value.trim();
+      if (!pwd) {
+        document.getElementById('loginError').textContent = '請輸入密碼';
+        return;
+      }
+      document.getElementById('loginError').textContent = '';
+      fetchPortalData(pwd, true);
+    }
+
+    function logoutToTeacher() {
+      closeLoginModal();
+      fetchPortalData('', false);
+      showToast('已登出，切換為一般老師模式');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
